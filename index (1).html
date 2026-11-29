@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محوّل Opus</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#150F0C;--card:#241811;--c2:#2D1F17;--line:#3B2A20;--fg:#F1E6D8;--mut:#A89480;--gold:#C6934F;--ong:#2B1B12;--hi:#3A281D;--bar:#5B4130;--v60:#C6934F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F4EEE6;--card:#FFFBF5;--c2:#F0E7DB;--line:#E5D8C6;--fg:#2B1B12;--mut:#7A6552;--hi:#F3E0C6;--bar:#DCC3A0;--v60:#B07A3E;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F4EEE6;--card:#FFFBF5;--c2:#F0E7DB;--line:#E5D8C6;--fg:#2B1B12;--mut:#7A6552;--hi:#F3E0C6;--bar:#DCC3A0;--v60:#B07A3E;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Readex Pro',system-ui,sans-serif;padding:22px 18px 48px;max-width:520px;margin-inline:auto;font-weight:400}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+h1{font-size:30px;margin:0;font-weight:600;letter-spacing:-.3px}h1 i{color:var(--gold);font-style:normal}
+.av{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-weight:600}
+.steps{display:flex;gap:8px;margin-bottom:22px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--bar)}.steps i:first-child{background:var(--gold)}
+.sub{color:var(--mut);font-size:15px;margin:0 2px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px}
+.lb{font-size:14px;color:var(--mut);margin:0 2px 8px;display:block}
+.field{display:flex;align-items:center;gap:10px;background:var(--c2);border:1px solid var(--line);border-radius:20px;padding:4px 18px}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:600 36px 'Readex Pro',sans-serif;padding:8px 0}
+.field span{color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--c2);color:var(--fg);border-radius:999px;padding:0 16px;min-height:44px;font:500 15px 'Readex Pro',sans-serif;cursor:pointer}
+.chip.on{background:var(--gold);color:var(--ong);border-color:var(--gold)}
+.out{display:flex;align-items:flex-end;justify-content:space-between;margin:22px 0 4px}
+.out .l{color:var(--mut);font-size:14px}.out .n{font-size:84px;font-weight:600;line-height:1;color:var(--gold)}
+.out .r{text-align:left;color:var(--mut);font-size:14px;line-height:1.7}.out .r b{color:var(--fg);font-size:20px;font-weight:600}
+.gauge{direction:ltr;position:relative;height:12px;border-radius:8px;background:var(--bar);margin-top:20px}
+.zone{position:absolute;top:0;bottom:0;left:26.9%;width:31.2%;background:var(--v60);border-radius:8px;opacity:.55}
+.mk{position:absolute;top:-6px;width:6px;height:24px;border-radius:3px;background:var(--gold);left:0;transform:translateX(-50%);transition:left .25s}
+.gl{direction:ltr;display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:8px}
+h2{font-size:18px;margin:30px 4px 12px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.tt{font-size:14px;color:var(--mut);margin:0 2px 8px}
+.st{display:flex;align-items:center;justify-content:space-between;background:var(--c2);border:1px solid var(--line);border-radius:18px;padding:5px;margin-bottom:8px}
+.st b{font-size:24px;font-weight:600;min-width:44px;text-align:center}.st small{font-size:11px;color:var(--mut);display:block;font-weight:400}
+.st button{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--gold);font:500 24px 'Readex Pro',sans-serif;cursor:pointer}
+.btn{min-height:54px;border:0;border-radius:28px;background:var(--gold);color:var(--ong);font:600 16px 'Readex Pro',sans-serif;padding:0 24px;cursor:pointer}
+.btn.g{background:none;border:1px solid var(--line);color:var(--fg);font-weight:500}
+.dr{background:var(--c2);border-radius:18px;padding:14px 16px;line-height:1.8;margin:6px 0 14px;font-weight:500;min-height:54px}
+.dr em{font-style:normal;color:var(--gold);font-size:26px;font-weight:600}
+.ci{font-size:13px;color:var(--mut);margin:10px 2px;line-height:1.8}
+input.in{width:100%;min-height:54px;border-radius:18px;border:1px solid var(--line);background:var(--c2);color:var(--fg);font:500 17px 'Readex Pro',sans-serif;padding:0 16px}
+.sv{display:flex;gap:8px;margin-bottom:10px}.sv input{flex:1}
+.rec{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:8px;overflow:hidden}
+.rec .go{flex:1;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;color:var(--fg);font:500 16px 'Readex Pro',sans-serif;padding:0 18px;cursor:pointer;text-align:start}
+.rec .go em{font-style:normal;color:var(--gold);font-size:14px;white-space:nowrap}
+.rec .del{width:54px;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--mut);font-size:20px;cursor:pointer}
+.empty{color:var(--mut);font-size:14px;line-height:1.8;margin:4px 4px}
+.wrap{max-height:52vh;overflow-y:auto;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--card);font-size:13px;color:var(--mut);padding:12px 16px;text-align:start;border-bottom:1px solid var(--line);font-weight:400}
+td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+td.b{width:42%}.bar{height:8px;border-radius:4px;background:var(--bar)}tr.v .bar{background:var(--v60);opacity:.7}
+tr.hi td{background:var(--hi);color:var(--gold)}tr.hi .bar{background:var(--gold);opacity:1}
+.gs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+small.nt{display:block;color:var(--mut);line-height:1.8;margin:16px 4px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><h1><span id="ht">opus</span><i>.</i></h1><div class="av">a</div></div>
+<div class="steps"><i></i><i></i><i></i><i></i></div>
+<p class="sub">حوّل ميكرون الوصفة إلى إعداد مطحنتك</p>
+<div class="gs" id="gs"></div>
+<div class="card">
+<label class="lb" for="m">المايكرون في الوصفة</label>
+<div class="field"><input id="m" type="number" inputmode="numeric" placeholder="619" min="230" max="1160"><span>µm</span></div>
+<div class="chips" id="ch"></div>
+<div class="out"><div><div class="l" id="ol">اضبط على</div><div class="n" id="n">–</div></div><div class="r" id="r">اكتب رقم<br>أو اختر من الأعلى</div></div>
+<div class="gauge"><div class="zone" id="zn"></div><div class="mk" id="mk" style="display:none"></div></div>
+<div class="gl"><span id="g1">230 ناعم</span><span>نطاق V60</span><span id="g2">خشن 1160</span></div>
+</div>
+
+<h2>بعد الطحن: صحّح</h2>
+<div class="card">
+<p class="tt">زمن جفاف السرير عندك</p>
+<div class="two">
+<div class="st"><button type="button" data-k="dt" data-d="60">+</button><b id="dtm">–</b><button type="button" data-k="dt" data-d="-60">−</button></div>
+<div class="st"><button type="button" data-k="dt" data-d="5">+</button><b id="dts">–</b><button type="button" data-k="dt" data-d="-5">−</button></div>
+</div>
+<div class="two" style="margin:-6px 0 12px"><span class="tt" style="margin:0">دقائق</span><span class="tt" style="margin:0">ثواني</span></div>
+<p class="tt">المستهدف في الوصفة</p>
+<div class="two">
+<div class="st"><button type="button" data-k="tg" data-d="60">+</button><b id="tgm">2</b><button type="button" data-k="tg" data-d="-60">−</button></div>
+<div class="st"><button type="button" data-k="tg" data-d="5">+</button><b id="tgs">20</b><button type="button" data-k="tg" data-d="-5">−</button></div>
+</div>
+<div class="dr" id="dr">حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.</div>
+<label class="lb" for="fs">إعدادي النهائي (اللي طلع ممتاز)</label>
+<div class="sv"><input class="in" id="fs" type="number" step="0.25" min="1" max="11" inputmode="decimal" placeholder="5.25"><button class="btn" id="cb" type="button">سجّل</button></div>
+<div class="ci" id="ci"></div>
+<button class="btn g" id="rs" type="button" style="min-height:44px;font-size:14px">مسح المعايرة</button>
+</div>
+
+<h2>وصفاتي</h2>
+<div class="sv"><input class="in" id="nm" type="text" placeholder="اسم الوصفة، مثال: سيدامو بومبي" aria-label="اسم الوصفة"><button class="btn" id="sb" type="button">حفظ</button></div>
+<div id="rl"></div>
+
+<h2>الجدول الأساسي</h2>
+<div class="wrap"><table><thead><tr><th>الإعداد</th><th>µm</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<small class="nt" id="nt"></small>
+<script>
+var $=function(x){return document.getElementById(x);},S=[],gk='opus',G;
+var GS={opus:{t:'opus',n:'Opus',lab:'اضبط على',a:1,b:11,st:.25,mp:93,m0:230,min:230,max:1160,note:'الجدول تقريبي (1 إلى 11 تقابل 230 إلى 1160 مايكرون). كل ما سجّلت إعدادك النهائي تتحسن الأرقام على مطحنتك. قاعدة التصحيح تقريبية: كل 15 ثانية ≈ ربع رقم. هذا لـ Opus الأول. البيانات في متصفح جوالك فقط.'},cmd:{t:'comandante x25',n:'Comandante X25',lab:'اضبط على نقرة',a:0,b:36,st:1,mp:30,m0:0,min:0,max:1090,note:'تقريبي: كل نقرة ≈ 30 مايكرون من الصفر، والنطاق نحو 1090 مايكرون (حسب جداول منشورة لـ C40 وX25، نفس النقرات). الصفر: افرغ المطحنة وشدّ لين تلمس الرحى، وعدّ منها؛ إذا صفرك مختلف تنزاح الأرقام فسجّل معايرتك. قاعدة التصحيح تقريبية: كل 19 ثانية ≈ نقرة.'},red:{t:'comandante x25',n:'Comandante X25 Red Clix',lab:'اضبط على نقرة',a:0,b:72,st:1,mp:15,m0:0,min:0,max:1090,note:'مع Red Clix كل نقرة ≈ 15 مايكرون (ضعف عدد نقرات C40)، والصفر هو نفسه. الأرقام تقريبية وتتحسن بالمعايرة. قاعدة التصحيح: كل 10 ثواني ≈ نقرة.'}};
+function mkS(){S=[];for(var v=G.a;v<=G.b+1e-9;v+=G.st){var s=Math.round(v*100)/100;S.push({s:s,m:Math.round(G.m0+(s-G.a)*G.mp)});}G.sp=0.645*G.st*G.mp;}
+function buildT(){var tb=$('tb');tb.textContent='';S.forEach(function(r){var tr=document.createElement('tr');tr.id='r'+r.s;if(r.m>=480&&r.m<=770)tr.className='v';tr.innerHTML='<td>'+r.s+'</td><td>'+r.m+'</td><td class="b"><div class="bar" style="width:'+Math.round((r.m-G.min)/(G.max-G.min)*100)+'%"></div></td>';tb.appendChild(tr);});}
+function ck(){return gk==='opus'?'opusCal':'cal_'+gk;}
+function near(v){var b=S[0];S.forEach(function(x){if(Math.abs(x.m-v)<Math.abs(b.m-v))b=x;});return b;}
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return [];}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var cal=ld('opusCal'),recs=ld('opusRecipes'),inp=$('m'),last=null,curS=null,T={dt:null,tg:140};
+function off(){var a=cal.slice(-6);if(!a.length)return 0;var t=0;a.forEach(function(c){t+=c.f-near(c.m).s;});return t/a.length;}
+function cs(v){var x=near(v).s+off();return Math.max(G.a,Math.min(G.b,Math.round(x/G.st)*G.st));}
+
+[480,595,619,680,770].forEach(function(v){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=v;b.onclick=function(){inp.value=v;go();};$('ch').appendChild(b);});
+function info(){var o=off();$('ci').textContent=cal.length?('معايرتك: '+(o>=0?'+':'')+(Math.round(o*100)/100)+' رقم عن الجدول، من '+cal.length+' تسجيل'):'ما فيه معايرة بعد، الأرقام من الجدول الأساسي.';}
+function go(){
+ if(last){last.classList.remove('hi');last=null;}
+ var v=parseFloat(inp.value),n=$('n'),r=$('r'),mk=$('mk');
+ [].forEach.call($('ch').children,function(c){c.classList.toggle('on',parseFloat(c.textContent)===v);});
+ if(isNaN(v)){n.textContent='–';r.innerHTML='اكتب رقم<br>أو اختر من الأعلى';mk.style.display='none';curS=null;corr();return;}
+ var b=near(v);curS=cs(v);n.textContent=curS;
+ r.innerHTML='الحجم الفعلي<br><b>'+b.m+' µm</b>'+((v<G.min||v>G.max)?'<br>خارج النطاق':'')+(curS!==b.s?'<br>الجدول: '+b.s:'');
+ mk.style.display='block';mk.style.left=Math.max(0,Math.min(100,(v-G.min)/(G.max-G.min)*100))+'%';
+ last=$('r'+b.s);last.classList.add('hi');last.scrollIntoView({block:'nearest'});corr();
+}
+function show(){['dt','tg'].forEach(function(k){var t=T[k];$(k+'m').textContent=t===null?'–':Math.floor(t/60);$(k+'s').textContent=t===null?'–':(t%60<10?'0':'')+t%60;});}
+[].forEach.call(document.querySelectorAll('.st button'),function(b){b.onclick=function(){var k=b.dataset.k,d=parseInt(b.dataset.d,10);if(T[k]===null)T[k]=T.tg;T[k]=Math.max(0,Math.min(900,T[k]+d));show();corr();};});
+function corr(){
+ var d=$('dr'),a=T.dt,g=T.tg;
+ if(a===null){d.textContent='حرّك الأزرار لزمن الجفاف وأقول لك كم تعدّل.';return;}
+ if(curS===null){d.textContent='اكتب المايكرون فوق أول.';return;}
+ var df=a-g;
+ if(Math.abs(df)<=14){d.innerHTML='مضبوط. ثبّت على <em>'+curS+'</em>';return;}
+ var k=Math.max(1,Math.round(Math.abs(df)/G.sp)),ns=Math.max(G.a,Math.min(G.b,curS+(df>0?1:-1)*k*G.st));
+ d.innerHTML=(df>0?'بطيء، خشّن ':'سريع، نعّم ')+k+' نقرة ← <em>'+ns+'</em> <button class="btn g" id="us" type="button" style="min-height:40px;padding:0 16px;font-size:14px;margin-inline-start:8px">استخدمه</button>';
+ $('us').onclick=function(){$('fs').value=ns;};
+}
+inp.addEventListener('input',go);
+$('cb').onclick=function(){var v=parseFloat(inp.value),f=parseFloat($('fs').value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}if(isNaN(f)){$('fs').focus();return;}cal.push({m:v,f:f});if(cal.length>20)cal.shift();sv(ck(),cal);info();go();$('fs').value='';};
+$('rs').onclick=function(){cal=[];sv(ck(),cal);info();go();renderR();};
+function renderR(){
+ var rl=$('rl');rl.textContent='';
+ if(!recs.length){var p=document.createElement('p');p.className='empty';p.textContent='ما فيه وصفات محفوظة. اكتب المايكرون، سمّ الوصفة، واضغط حفظ.';rl.appendChild(p);return;}
+ recs.forEach(function(r,i){
+  var d=document.createElement('div');d.className='rec';
+  var g=document.createElement('button');g.type='button';g.className='go';
+  var a=document.createElement('span');a.textContent=r.n;
+  var e=document.createElement('em');e.textContent=((r.g||'opus')===gk&&r.f?r.f:cs(r.m))+' · '+r.m+' µm';
+  g.appendChild(a);g.appendChild(e);g.onclick=function(){inp.value=r.m;go();window.scrollTo({top:0,behavior:'smooth'});};
+  var x=document.createElement('button');x.type='button';x.className='del';x.setAttribute('aria-label','حذف');x.textContent='×';
+  x.onclick=function(){recs.splice(i,1);sv('opusRecipes',recs);renderR();};
+  d.appendChild(g);d.appendChild(x);rl.appendChild(d);
+ });
+}
+$('sb').onclick=function(){var v=parseFloat(inp.value);if(isNaN(v)){inp.focus();window.scrollTo({top:0,behavior:'smooth'});return;}var f=parseFloat($('fs').value);recs.unshift({n:$('nm').value.trim()||'وصفة',m:v,f:isNaN(f)?null:f,g:gk});sv('opusRecipes',recs);renderR();$('nm').value='';};
+function setG(k){gk=k;G=GS[k];try{localStorage.setItem('opusG',k);}catch(e){}mkS();buildT();cal=ld(ck());$('ht').textContent=G.t;$('ol').textContent=G.lab;$('g1').textContent=G.min+' ناعم';$('g2').textContent='خشن '+G.max;var z=$('zn');z.style.left=(480-G.min)/(G.max-G.min)*100+'%';z.style.width=290/(G.max-G.min)*100+'%';$('nt').textContent=G.note;[].forEach.call($('gs').children,function(c){c.classList.toggle('on',c.dataset.k===k);});info();go();renderR();}
+Object.keys(GS).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=GS[k].n;b.onclick=function(){setG(k);};$('gs').appendChild(b);});
+var q='opus';try{q=localStorage.getItem('opusG')||'opus';}catch(e){}
+setG(GS[q]?q:'opus');show();
+</script>
+</body>
+</html>
